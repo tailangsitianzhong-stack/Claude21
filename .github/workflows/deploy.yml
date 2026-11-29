@@ -42,4 +42,6 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # wrangler-action の既定は古い 3.x で、wrangler.jsonc の静的配信(assets のみ)を読めない
+          wranglerVersion: '4'
           command: deploy
