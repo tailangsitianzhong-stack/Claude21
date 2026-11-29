@@ -1,0 +1,232 @@
+{
+  "id": "math-calculus-001",
+  "subject": "math",
+  "title": "数学II 微分・積分（3次関数）",
+  "theme": "3次関数の導関数・極値・接線・面積を、誘導にそって順に求める大問",
+  "timeLimitMin": 16,
+  "totalPoints": 22,
+  "stem": "$f(x) = x^3 - 3x^2 - 9x + 5$ とし、曲線 $y = f(x)$ を $C$ とする。",
+  "parts": [
+    {
+      "id": "p1",
+      "label": "(1)",
+      "statement": "$f(x)$ の導関数は $f'(x) = $ [[ア]]$x^2 - $ [[イ]]$x - $ [[ウ]] である。",
+      "answer": {
+        "type": "mark",
+        "blanks": [
+          {
+            "label": "ア",
+            "value": "3"
+          },
+          {
+            "label": "イ",
+            "value": "6"
+          },
+          {
+            "label": "ウ",
+            "value": "9"
+          }
+        ]
+      },
+      "points": 3,
+      "goal": "多項式を微分できる",
+      "skillType": "technique",
+      "steps": [
+        {
+          "title": "各項を微分する",
+          "text": "$(x^n)' = nx^{n-1}$、定数の微分は $0$。",
+          "tex": "f'(x) = 3x^2 - 6x - 9"
+        },
+        {
+          "title": "答え",
+          "text": "ア $=3$、イ $=6$、ウ $=9$。"
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "label": "(2)",
+      "statement": "$f(x)$ は $x = -$ [[エ]] で極大値 [[オカ]]、$x = $ [[キ]] で極小値 $-$ [[クケ]] をとる。",
+      "answer": {
+        "type": "mark",
+        "blanks": [
+          {
+            "label": "エ",
+            "value": "1",
+            "points": 1
+          },
+          {
+            "label": "オカ",
+            "value": "10",
+            "points": 2
+          },
+          {
+            "label": "キ",
+            "value": "3",
+            "points": 1
+          },
+          {
+            "label": "クケ",
+            "value": "22",
+            "points": 2
+          }
+        ]
+      },
+      "points": 6,
+      "goal": "増減から極値・最大最小を求められる",
+      "skillType": "technique",
+      "steps": [
+        {
+          "title": "f′(x)=0 を解く",
+          "text": "$f'(x) = 3x^2 - 6x - 9 = 3(x-3)(x+1)$ より $x=-1,\\ 3$。"
+        },
+        {
+          "title": "増減を調べる",
+          "text": "$x<-1$ で $f'>0$、$-1<x<3$ で $f'<0$、$x>3$ で $f'>0$。よって $x=-1$ で極大、$x=3$ で極小。"
+        },
+        {
+          "title": "値を求める",
+          "text": "それぞれ代入する。",
+          "tex": "f(-1) = -1 - 3 + 9 + 5 = 10, \\qquad f(3) = 27 - 27 - 27 + 5 = -22"
+        },
+        {
+          "title": "答え",
+          "text": "エ $=1$、オカ $=10$、キ $=3$、クケ $=22$。"
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "label": "(3)",
+      "statement": "$C$ 上の点 $(0,\\ 5)$ における接線を $\\ell$ とすると、$\\ell$ の方程式は $y = -$ [[コ]]$x + $ [[サ]] である。",
+      "answer": {
+        "type": "mark",
+        "blanks": [
+          {
+            "label": "コ",
+            "value": "9",
+            "points": 2
+          },
+          {
+            "label": "サ",
+            "value": "5",
+            "points": 1
+          }
+        ]
+      },
+      "points": 3,
+      "goal": "接線の方程式を求められる",
+      "skillType": "technique",
+      "steps": [
+        {
+          "title": "傾きを求める",
+          "text": "$f'(0) = -9$。接点は $(0,\\ 5)$。"
+        },
+        {
+          "title": "接線の式",
+          "text": "傾き $-9$ で点 $(0,\\ 5)$ を通る直線。",
+          "tex": "y = -9x + 5"
+        },
+        {
+          "title": "答え",
+          "text": "コ $=9$、サ $=5$。"
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "label": "(4)",
+      "statement": "$C$ と $\\ell$ は $x=0$ のほかに $x = $ [[シ]] でも交わる。$0 \\le x \\le $ [[シ]] の範囲で $C$ と $\\ell$ によって囲まれた図形の面積は $\\dfrac{[[スセ]]}{[[ソ]]}$ である。",
+      "answer": {
+        "type": "mark",
+        "blanks": [
+          {
+            "label": "シ",
+            "value": "3",
+            "points": 1
+          },
+          {
+            "label": "スセ",
+            "value": "27",
+            "points": 3
+          },
+          {
+            "label": "ソ",
+            "value": "4",
+            "points": 2
+          }
+        ]
+      },
+      "points": 6,
+      "goal": "定積分で面積を求められる",
+      "skillType": "technique",
+      "steps": [
+        {
+          "title": "共有点を求める",
+          "text": "$C$ と $\\ell$ の式の差をとる。",
+          "tex": "f(x) - (-9x + 5) = x^3 - 3x^2 = x^2(x-3)"
+        },
+        {
+          "title": "共有点のx座標",
+          "text": "$x^2(x-3) = 0$ より $x = 0,\\ 3$。$x=0$ は接点（重解）なので、もう1つの共有点は $x=3$（シ $=3$）。"
+        },
+        {
+          "title": "上下を確かめる",
+          "text": "$0 \\le x \\le 3$ では $x^2(x-3) \\le 0$ なので、$\\ell$ のほうが上にある。"
+        },
+        {
+          "title": "面積を積分で求める",
+          "text": "上の式 − 下の式を $0$ から $3$ まで積分する。",
+          "tex": "\\int_0^3 (3x^2 - x^3)\\,dx = \\left[ x^3 - \\frac{x^4}{4} \\right]_0^3 = 27 - \\frac{81}{4} = \\frac{27}{4}"
+        },
+        {
+          "title": "答え",
+          "text": "シ $=3$、スセ $=27$、ソ $=4$。"
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "label": "(5)",
+      "statement": "方程式 $f(x) = k$ が異なる3つの実数解をもつような定数 $k$ の値の範囲として正しいものを、次の①〜④のうちから一つ選べ。",
+      "answer": {
+        "type": "choice",
+        "value": "$-22 < k < 10$",
+        "choices": [
+          "$k < -22$ または $k > 10$",
+          "$-22 < k < 10$",
+          "$-1 < k < 3$",
+          "$0 < k < 5$"
+        ]
+      },
+      "points": 4,
+      "goal": "グラフの形から方程式の実数解の個数を調べられる",
+      "skillType": "knowledge",
+      "steps": [
+        {
+          "title": "考え方",
+          "text": "$f(x) = k$ の実数解は、曲線 $y = f(x)$ と直線 $y = k$ の共有点の $x$ 座標。共有点が3個になる $k$ の範囲を調べる。"
+        },
+        {
+          "title": "グラフの形",
+          "text": "(2) より、極大値 $10$、極小値 $-22$ の3次関数（$x^3$ の係数が正）。"
+        },
+        {
+          "title": "共有点の個数",
+          "text": "$k$ が極小値と極大値のあいだにあるとき、直線 $y=k$ はグラフと3点で交わる。",
+          "tex": "-22 < k < 10"
+        },
+        {
+          "title": "答え",
+          "text": "②。（$k=10,\\ -22$ のときは接する点があり、共有点は2個。）"
+        }
+      ]
+    }
+  ],
+  "source": "original",
+  "verification": {
+    "method": "sympy",
+    "note": "極値・接線・面積・解の個数を sympy で独立に計算",
+    "code": "\nf = x**3 - 3*x**2 - 9*x + 5\nfp = expand(diff(f, x))\ncr = sorted(solve(diff(f, x), x))          # [-1, 3]\nxmax, xmin = cr\nassert diff(f, x, 2).subs(x, xmax) < 0 and diff(f, x, 2).subs(x, xmin) > 0\nfmax, fmin = f.subs(x, xmax), f.subs(x, xmin)\nm = diff(f, x).subs(x, 0)\nline = m*x + f.subs(x, 0)\ninter = sorted(solve(expand(f - line), x))   # [0, 3]\nother = [c for c in inter if c != 0][0]\narea = integrate(line - f, (x, 0, other))\nassert (line - f).subs(x, Rational(3, 2)) > 0   # 0<x<3 で l が上\n# 3実解になる k の範囲 = (fmin, fmax)\nassert (fmin, fmax) == (-22, 10)\nnum, den = area.as_numer_denom()\nresult = {\n 'p1': {'ア': fp.coeff(x, 2), 'イ': -fp.coeff(x, 1), 'ウ': -fp.coeff(x, 0)},\n 'p2': {'エ': -xmax, 'オカ': fmax, 'キ': xmin, 'クケ': -fmin},\n 'p3': {'コ': -m, 'サ': f.subs(x, 0)},\n 'p4': {'シ': other, 'スセ': num, 'ソ': den},\n 'p5': '$-22 < k < 10$',\n}\n"
+  }
+}

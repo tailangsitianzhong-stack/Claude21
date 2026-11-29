@@ -7,6 +7,11 @@ export interface Nav {
   exam?: ExamType
   level?: Level
   problemId?: string
+  /** 共通テスト演習モード */
+  practice?: boolean
+  setId?: string
+  screen?: 'run' | 'result'
+  attemptId?: string
 }
 
 /**
@@ -26,8 +31,10 @@ export function useNav() {
     window.scrollTo(0, 0)
   }, [nav])
 
-  const go = useCallback((next: Nav) => {
-    history.pushState({ nav: next }, '')
+  /** replace: true なら履歴を積まず置き換える（演習終了後に「戻る」で試験画面へ戻らないようにする） */
+  const go = useCallback((next: Nav, opts?: { replace?: boolean }) => {
+    if (opts?.replace) history.replaceState({ nav: next }, '')
+    else history.pushState({ nav: next }, '')
     setNav(next)
   }, [])
 

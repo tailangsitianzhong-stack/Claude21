@@ -1,0 +1,185 @@
+{
+  "id": "physics-incline-001",
+  "subject": "physics",
+  "title": "物理 力学（斜面上の運動）",
+  "theme": "滑らかな斜面上の物体の加速度・速さ・距離・垂直抗力を順に求める大問",
+  "timeLimitMin": 12,
+  "totalPoints": 20,
+  "stem": "水平面となす角が $30^\\circ$ の滑らかな斜面上に、質量 $2.0\\,\\mathrm{kg}$ の小物体をおき、静かに放したところ、物体は斜面に沿ってすべり始めた。重力加速度の大きさを $9.8\\,\\mathrm{m/s^2}$ とし、空気抵抗は無視する。また、$\\sin 30^\\circ = \\dfrac{1}{2}$、$\\cos 30^\\circ = \\dfrac{\\sqrt{3}}{2}$ とする。",
+  "parts": [
+    {
+      "id": "p1",
+      "label": "(1)",
+      "statement": "物体の斜面に沿った方向の加速度の大きさは [[ア]].[[イ]]$\\,\\mathrm{m/s^2}$ である。",
+      "answer": {
+        "type": "mark",
+        "blanks": [
+          {
+            "label": "ア",
+            "value": "4"
+          },
+          {
+            "label": "イ",
+            "value": "9"
+          }
+        ]
+      },
+      "points": 4,
+      "goal": "斜面上の運動方程式を立てられる",
+      "skillType": "technique",
+      "steps": [
+        {
+          "title": "斜面方向の力",
+          "text": "重力の斜面に沿った成分は $mg\\sin 30^\\circ$。斜面は滑らかなので、他に斜面方向の力はない。"
+        },
+        {
+          "title": "運動方程式",
+          "text": "質量 $m$ は両辺で消える。",
+          "tex": "ma = mg\\sin 30^\\circ \\quad\\Rightarrow\\quad a = 9.8 \\times \\frac{1}{2} = 4.9\\,\\mathrm{m/s^2}"
+        },
+        {
+          "title": "答え",
+          "text": "ア $=4$、イ $=9$。"
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "label": "(2)",
+      "statement": "放してから $2.0\\,\\mathrm{s}$ 後の物体の速さは [[ウ]].[[エ]]$\\,\\mathrm{m/s}$ である。",
+      "answer": {
+        "type": "mark",
+        "blanks": [
+          {
+            "label": "ウ",
+            "value": "9"
+          },
+          {
+            "label": "エ",
+            "value": "8"
+          }
+        ]
+      },
+      "points": 4,
+      "goal": "等加速度運動の公式を使える",
+      "skillType": "technique",
+      "steps": [
+        {
+          "title": "式を選ぶ",
+          "text": "初速度 $0$ の等加速度運動なので、",
+          "tex": "v = at = 4.9 \\times 2.0 = 9.8\\,\\mathrm{m/s}"
+        },
+        {
+          "title": "答え",
+          "text": "ウ $=9$、エ $=8$。"
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "label": "(3)",
+      "statement": "その $2.0\\,\\mathrm{s}$ のあいだに物体が斜面に沿って進んだ距離は [[オ]].[[カ]]$\\,\\mathrm{m}$ である。",
+      "answer": {
+        "type": "mark",
+        "blanks": [
+          {
+            "label": "オ",
+            "value": "9"
+          },
+          {
+            "label": "カ",
+            "value": "8"
+          }
+        ]
+      },
+      "points": 4,
+      "goal": "等加速度運動の公式を使える",
+      "skillType": "technique",
+      "steps": [
+        {
+          "title": "式を選ぶ",
+          "text": "初速度 $0$ なので、",
+          "tex": "x = \\frac{1}{2}at^2 = \\frac{1}{2} \\times 4.9 \\times 2.0^2 = 9.8\\,\\mathrm{m}"
+        },
+        {
+          "title": "確認",
+          "text": "平均の速さ $\\dfrac{0 + 9.8}{2} = 4.9\\,\\mathrm{m/s}$ に時間 $2.0\\,\\mathrm{s}$ をかけても $9.8\\,\\mathrm{m}$。"
+        },
+        {
+          "title": "答え",
+          "text": "オ $=9$、カ $=8$。"
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "label": "(4)",
+      "statement": "物体が斜面から受ける垂直抗力の大きさは [[キク]]$\\,\\mathrm{N}$ である（有効数字2桁）。",
+      "answer": {
+        "type": "mark",
+        "blanks": [
+          {
+            "label": "キク",
+            "value": "17"
+          }
+        ]
+      },
+      "points": 4,
+      "goal": "斜面に垂直な方向の力のつり合いを使える",
+      "skillType": "technique",
+      "steps": [
+        {
+          "title": "斜面に垂直な方向",
+          "text": "物体は斜面に垂直な方向には動かないので、力はつり合っている。垂直抗力 $N$ と重力の垂直成分 $mg\\cos 30^\\circ$ が等しい。"
+        },
+        {
+          "title": "計算",
+          "text": "数値を代入して計算する。",
+          "tex": "N = mg\\cos 30^\\circ = 2.0 \\times 9.8 \\times \\frac{\\sqrt{3}}{2} \\fallingdotseq 17\\,\\mathrm{N}"
+        },
+        {
+          "title": "答え",
+          "text": "キク $=17$。"
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "label": "(5)",
+      "statement": "斜面の傾きの角を $30^\\circ$ より大きくした。同じ物体を静かに放したとき、加速度の大きさと垂直抗力の大きさはどうなるか。正しいものを、次の①〜④のうちから一つ選べ。",
+      "answer": {
+        "type": "choice",
+        "value": "加速度は大きくなり、垂直抗力は小さくなる",
+        "choices": [
+          "加速度は大きくなり、垂直抗力も大きくなる",
+          "加速度は大きくなり、垂直抗力は小さくなる",
+          "加速度は小さくなり、垂直抗力は大きくなる",
+          "加速度は小さくなり、垂直抗力も小さくなる"
+        ]
+      },
+      "points": 4,
+      "goal": "角度の変化と力の成分の関係を理解する",
+      "skillType": "knowledge",
+      "steps": [
+        {
+          "title": "角度 θ を文字でおく",
+          "text": "加速度は $a = g\\sin\\theta$、垂直抗力は $N = mg\\cos\\theta$。"
+        },
+        {
+          "title": "θ を大きくすると",
+          "text": "$0^\\circ < \\theta < 90^\\circ$ では、$\\theta$ が大きいほど $\\sin\\theta$ は大きく、$\\cos\\theta$ は小さい。"
+        },
+        {
+          "title": "答え",
+          "text": "②。加速度は大きくなり、垂直抗力は小さくなる。"
+        }
+      ]
+    }
+  ],
+  "source": "original",
+  "verification": {
+    "method": "sympy",
+    "note": "加速度・速さ・距離・垂直抗力を sympy で独立に計算し、角度依存性も確認",
+    "code": "\ng = Rational('9.8'); m = 2; th = pi/6; t = 2\na = g*sin(th)\nv = a*t\nd = a*t**2/2\nN = m*g*cos(th)\ndef one(val):\n    i, f = f'{float(val):.1f}'.split('.')\n    return i, f\na1, a2 = one(a); v1, v2 = one(v); d1, d2 = one(d)\nphi = symbols('phi', positive=True)\nassert diff(g*sin(phi), phi).subs(phi, pi/6) > 0 and diff(m*g*cos(phi), phi).subs(phi, pi/6) < 0\nresult = {\n 'p1': {'ア': a1, 'イ': a2},\n 'p2': {'ウ': v1, 'エ': v2},\n 'p3': {'オ': d1, 'カ': d2},\n 'p4': {'キク': round(float(N))},\n 'p5': '加速度は大きくなり、垂直抗力は小さくなる',\n}\n"
+  }
+}

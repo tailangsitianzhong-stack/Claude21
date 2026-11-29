@@ -10,7 +10,8 @@ export type Answer =
   | { type: 'number'; value: number; tolerance?: number; unit?: string }
   | { type: 'expr'; value: string } // LaTeX。判定は Phase 1 で MathLive Compute Engine
   | { type: 'choice'; value: string; choices: string[] }
-  | { type: 'mark'; blanks: { label: string; value: string }[] } // 共通テスト風。ラベルの字数 = 桁数（ア=1桁、イウ=2桁）
+  // 共通テスト風。ラベルの字数 = 桁数（ア=1桁、イウ=2桁）。points は大問内での空欄ごとの配点（任意）
+  | { type: 'mark'; blanks: { label: string; value: string; points?: number }[] }
 
 export interface Step {
   title: string
@@ -58,4 +59,38 @@ export interface UniversityProfile {
   name: string
   /** 出題形式・頻出分野・難度分布などの傾向メモ（問題生成の指針に使う） */
   tendency: string
+}
+
+/** 大問の中の小問。共通の問題文(stem)に続く誘導の1ステップ */
+export interface ExamPart {
+  id: string
+  /** 小問の見出し（例: (1)）。表示用 */
+  label: string
+  /** 問題文。mark の空欄は [[ア]]、指数の中なら $10^{-[[エ]]}$ のように書く */
+  statement: string
+  answer: Answer
+  /** この小問の配点。mark で blank に points があればその合計と一致させる */
+  points: number
+  goal: string
+  skillType: SkillType
+  steps: Step[]
+}
+
+/** 共通テスト形式の演習セット（大問1つ分〜）。時間を計って解く */
+export interface ExamSet {
+  id: string
+  subject: Subject
+  /** 例: 数学II 微分・積分 */
+  title: string
+  /** 大問のテーマ・出題の狙い（一覧に出す）*/
+  theme: string
+  /** 制限時間（分）。本番の配点あたりの時間を目安にする */
+  timeLimitMin: number
+  totalPoints: number
+  /** 大問全体の共通の問題文 */
+  stem: string
+  parts: ExamPart[]
+  source: 'original'
+  /** code は各 part.id をキーにした辞書を result に入れる（mark は {ラベル: 数字}、choice は正解の文字列）*/
+  verification: { method: 'sympy' | 'numeric' | 'manual'; note?: string; code?: string }
 }

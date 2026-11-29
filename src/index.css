@@ -70,3 +70,44 @@ h3 { font-size: 1rem; margin: 0 0 4px; }
 .mathinput-loading { display: flex; align-items: center; color: var(--sub); }
 math-field { display: block; width: 100%; min-height: 56px; font-size: 1.4rem; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
 .primary:disabled { opacity: 0.6; }
+.option { display: flex; align-items: center; gap: 10px; }
+.option-no { flex: none; font-weight: 700; color: var(--sub); }
+.hero { background: color-mix(in srgb, var(--accent) 10%, var(--card)); border-color: var(--accent); }
+.resume { width: 100%; text-align: left; font: inherit; color: var(--text); display: flex; flex-direction: column; gap: 4px; border-color: var(--ng); }
+.resume-row { display: flex; justify-content: space-between; gap: 8px; }
+.resume-clock { font-variant-numeric: tabular-nums; color: var(--ng); font-weight: 700; }
+.resume-go { color: var(--accent); font-weight: 600; }
+.set-item { flex-direction: column; align-items: flex-start; }
+.set-item .badges { margin-top: 2px; }
+.facts { display: flex; gap: 8px; margin: 12px 0; }
+.facts > div { flex: 1; text-align: center; background: var(--bg); border-radius: 10px; padding: 8px 4px; }
+.facts dt { font-size: 0.75rem; color: var(--sub); }
+.facts dd { margin: 0; font-size: 1.2rem; font-weight: 700; }
+.notes { margin: 0 0 12px; padding-left: 1.2em; font-size: 0.9rem; color: var(--sub); }
+.history { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.history button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; padding: 6px 10px; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.exam-bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -16px -16px 0; padding: 8px 16px; background: var(--card); border-bottom: 1px solid var(--line); }
+.exam-title { font-weight: 600; font-size: 0.9rem; }
+.exam-clock { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.exam-bar.warn .exam-clock { color: #e8590c; }
+.exam-bar.danger { background: color-mix(in srgb, var(--ng) 14%, var(--card)); }
+.exam-bar.danger .exam-clock { color: var(--ng); }
+.part-label { font-size: 1rem; margin: 0 0 4px; }
+.part-statement { margin: 0 0 10px; }
+.confirm p { margin: 0 0 8px; }
+.confirm .secondary { margin-top: 8px; }
+.score-card { text-align: center; }
+.score { margin: 4px 0; }
+.score strong { font-size: 3rem; line-height: 1.1; }
+.score span { font-size: 1.1rem; color: var(--sub); }
+.bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; margin-top: 8px; }
+.bar span { display: block; height: 100%; background: var(--accent); }
+.goals { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.goals li { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.goal-name { font-size: 0.9rem; }
+.section-h { font-size: 1.05rem; margin: 8px 0 0; }
+.half { color: #e8590c; font-weight: 700; }
+.answer-line { margin: 2px 0; }
+details > summary { cursor: pointer; color: var(--accent); min-height: 44px; display: flex; align-items: center; }
+details .steps { margin-top: 4px; }
+details .steps li { padding: 8px 0; border-top: 1px solid var(--line); }

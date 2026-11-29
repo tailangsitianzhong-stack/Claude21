@@ -3,7 +3,9 @@ import 'katex/contrib/mhchem'
 import 'katex/dist/katex.min.css'
 
 function render(tex: string, displayMode: boolean) {
-  return katex.renderToString(tex, { displayMode, throwOnError: false })
+  // 数式の中の空欄 [[エ]] は枠つきの文字にする（例: 10^{-[[エ]]}）
+  const withBlanks = tex.replace(/\[\[([^\]]+)\]\]/g, '\\boxed{\\text{$1}}')
+  return katex.renderToString(withBlanks, { displayMode, throwOnError: false })
 }
 
 const isMath = (part: string) => part.startsWith('$') && part.endsWith('$') && part.length > 2
