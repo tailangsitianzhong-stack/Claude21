@@ -1,3 +1,6 @@
+import { Crumbs } from './components/Crumbs'
+import { Practice } from './components/practice/Practice'
+import { ResumeBanner } from './components/practice/ResumeBanner'
 import { ProblemView } from './components/ProblemView'
 import { RichText } from './components/RichText'
 import {
@@ -15,6 +18,8 @@ export default function App() {
   const open = PROBLEMS.find((p) => p.id === nav.problemId)
   if (open) return <ProblemView problem={open} onBack={() => history.back()} />
 
+  if (nav.practice) return <Practice nav={nav} go={go} />
+
   const { subject, exam, level } = nav
   const needsLevel = exam !== undefined && EXAM_HAS_LEVEL[exam]
 
@@ -25,7 +30,7 @@ export default function App() {
     )
     return (
       <main className="screen">
-        <Crumbs nav={nav} go={go} />
+        <Crumbs items={crumbItems(nav)} go={go} />
         <h1>目標を選ぼう</h1>
         {list.length === 0 && <p className="empty">この条件の問題はまだありません。準備中です。</p>}
         {groupByGoal(list).map((g) => (
@@ -54,7 +59,7 @@ export default function App() {
   if (subject && exam) {
     return (
       <main className="screen">
-        <Crumbs nav={nav} go={go} />
+        <Crumbs items={crumbItems(nav)} go={go} />
         <h1>レベルを選ぼう</h1>
         <div className="choices">
           {LEVELS.map((lv) => (
@@ -74,7 +79,7 @@ export default function App() {
   if (subject) {
     return (
       <main className="screen">
-        <Crumbs nav={nav} go={go} />
+        <Crumbs items={crumbItems(nav)} go={go} />
         <h1>試験を選ぼう</h1>
         <div className="choices">
           {EXAM_CHOICES.map((ex) => (
@@ -94,7 +99,15 @@ export default function App() {
   return (
     <main className="screen">
       <h1>入試トレーニング</h1>
-      <p className="lead">教科を選ぼう</p>
+      <ResumeBanner go={go} />
+      <button className="card choice hero" onClick={() => go({ practice: true })}>
+        <span className="choice-icon" aria-hidden>⏱️</span>
+        <span className="choice-body">
+          <span className="choice-title">共通テスト演習</span>
+          <span className="choice-desc">時間を計って大問を解く（時間切れで自動採点）</span>
+        </span>
+      </button>
+      <p className="lead">単元別に学ぶ　教科を選ぼう</p>
       <div className="choices">
         {SUBJECTS.map((s) => (
           <Choice
@@ -146,25 +159,12 @@ function Choice({ icon, title, desc, count, onClick }: {
   )
 }
 
-/** ホーム › 数学 › 国公立 › 応用 のパンくず。各項目をタップするとその階層に戻れる */
-function Crumbs({ nav, go }: { nav: Nav; go: (n: Nav) => void }) {
+/** 単元別の画面のパンくず: ホーム › 数学 › 国公立 › 応用 */
+function crumbItems(nav: Nav): { label: string; to: Nav }[] {
   const { subject, exam, level } = nav
   const items: { label: string; to: Nav }[] = [{ label: 'ホーム', to: {} }]
   if (subject) items.push({ label: SUBJECT_LABEL[subject], to: { subject } })
   if (subject && exam) items.push({ label: EXAM_LABEL[exam], to: { subject, exam } })
   if (subject && exam && level && EXAM_HAS_LEVEL[exam]) items.push({ label: LEVEL_LABEL[level], to: { subject, exam, level } })
-  return (
-    <nav className="crumbs" aria-label="現在の位置">
-      {items.map((it, i) => (
-        <span key={it.label} className="crumb-wrap">
-          {i > 0 && <span className="sep">›</span>}
-          {i === items.length - 1 ? (
-            <span className="crumb now">{it.label}</span>
-          ) : (
-            <button className="crumb" onClick={() => go(it.to)}>{it.label}</button>
-          )}
-        </span>
-      ))}
-    </nav>
-  )
+  return items
 }

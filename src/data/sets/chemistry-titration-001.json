@@ -1,0 +1,209 @@
+{
+  "id": "chemistry-titration-001",
+  "subject": "chemistry",
+  "title": "化学 酸と塩基（中和滴定）",
+  "theme": "中和滴定のデータから濃度を求め、指示薬の選び方まで考える大問",
+  "timeLimitMin": 12,
+  "totalPoints": 20,
+  "stem": "濃度が不明の酢酸水溶液 A がある。A を $10.0\\,\\mathrm{mL}$ とり、純水を加えて $100\\,\\mathrm{mL}$ にうすめた水溶液 B をつくった。B を $10.0\\,\\mathrm{mL}$ とり、$0.100\\,\\mathrm{mol/L}$ の水酸化ナトリウム水溶液で滴定したところ、中和点までに $12.0\\,\\mathrm{mL}$ を要した。ただし、A の密度は $1.00\\,\\mathrm{g/mL}$、酢酸 $\\ce{CH3COOH}$ のモル質量は $60.0\\,\\mathrm{g/mol}$ とする。",
+  "parts": [
+    {
+      "id": "p1",
+      "label": "(1)",
+      "statement": "中和点までに加えた水酸化ナトリウムの物質量は [[ア]].[[イウ]]$\\times 10^{-[[エ]]}\\,\\mathrm{mol}$ である。",
+      "answer": {
+        "type": "mark",
+        "blanks": [
+          {
+            "label": "ア",
+            "value": "1",
+            "points": 1
+          },
+          {
+            "label": "イウ",
+            "value": "20",
+            "points": 2
+          },
+          {
+            "label": "エ",
+            "value": "3",
+            "points": 2
+          }
+        ]
+      },
+      "points": 5,
+      "goal": "物質量と濃度の計算ができる",
+      "skillType": "technique",
+      "steps": [
+        {
+          "title": "物質量 = 濃度 × 体積",
+          "text": "体積は $\\mathrm{L}$ に直して計算する。",
+          "tex": "0.100\\,\\mathrm{mol/L} \\times \\frac{12.0}{1000}\\,\\mathrm{L} = 1.20 \\times 10^{-3}\\,\\mathrm{mol}"
+        },
+        {
+          "title": "答え",
+          "text": "ア $=1$、イウ $=20$、エ $=3$。"
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "label": "(2)",
+      "statement": "水溶液 B の酢酸のモル濃度は [[オ]].[[カキ]]$\\times 10^{-[[ク]]}\\,\\mathrm{mol/L}$ である。",
+      "answer": {
+        "type": "mark",
+        "blanks": [
+          {
+            "label": "オ",
+            "value": "1",
+            "points": 1
+          },
+          {
+            "label": "カキ",
+            "value": "20",
+            "points": 2
+          },
+          {
+            "label": "ク",
+            "value": "1",
+            "points": 2
+          }
+        ]
+      },
+      "points": 5,
+      "goal": "中和の量的関係を使える",
+      "skillType": "technique",
+      "steps": [
+        {
+          "title": "中和点の関係",
+          "text": "酢酸も水酸化ナトリウムも1価。中和点では、酸の物質量 = 塩基の物質量。",
+          "tex": "\\ce{CH3COOH + NaOH -> CH3COONa + H2O}"
+        },
+        {
+          "title": "B の濃度",
+          "text": "B $10.0\\,\\mathrm{mL}$ 中の酢酸が $1.20\\times10^{-3}\\,\\mathrm{mol}$。",
+          "tex": "\\frac{1.20 \\times 10^{-3}\\,\\mathrm{mol}}{10.0/1000\\,\\mathrm{L}} = 0.120\\,\\mathrm{mol/L} = 1.20 \\times 10^{-1}\\,\\mathrm{mol/L}"
+        },
+        {
+          "title": "答え",
+          "text": "オ $=1$、カキ $=20$、ク $=1$。"
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "label": "(3)",
+      "statement": "もとの酢酸水溶液 A のモル濃度は [[ケ]].[[コサ]]$\\,\\mathrm{mol/L}$ である。",
+      "answer": {
+        "type": "mark",
+        "blanks": [
+          {
+            "label": "ケ",
+            "value": "1",
+            "points": 1
+          },
+          {
+            "label": "コサ",
+            "value": "20",
+            "points": 3
+          }
+        ]
+      },
+      "points": 4,
+      "goal": "希釈を考えて濃度を求められる",
+      "skillType": "technique",
+      "steps": [
+        {
+          "title": "希釈倍率",
+          "text": "$10.0\\,\\mathrm{mL}$ を $100\\,\\mathrm{mL}$ にうすめたので、B は A の $\\dfrac{1}{10}$。"
+        },
+        {
+          "title": "A の濃度",
+          "text": "B の濃度を $10$ 倍する。",
+          "tex": "0.120\\,\\mathrm{mol/L} \\times 10 = 1.20\\,\\mathrm{mol/L}"
+        },
+        {
+          "title": "答え",
+          "text": "ケ $=1$、コサ $=20$。"
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "label": "(4)",
+      "statement": "A の質量パーセント濃度は [[シ]].[[スセ]]$\\,\\%$ である。",
+      "answer": {
+        "type": "mark",
+        "blanks": [
+          {
+            "label": "シ",
+            "value": "7",
+            "points": 1
+          },
+          {
+            "label": "スセ",
+            "value": "20",
+            "points": 3
+          }
+        ]
+      },
+      "points": 4,
+      "goal": "濃度の単位を換算できる",
+      "skillType": "technique",
+      "steps": [
+        {
+          "title": "溶液 1 L で考える",
+          "text": "$1.20\\,\\mathrm{mol}$ の酢酸の質量は $1.20 \\times 60.0 = 72.0\\,\\mathrm{g}$。溶液 $1\\,\\mathrm{L}$（$1000\\,\\mathrm{mL}$）の質量は密度 $1.00\\,\\mathrm{g/mL}$ より $1000\\,\\mathrm{g}$。"
+        },
+        {
+          "title": "質量パーセント濃度",
+          "text": "溶質の質量 ÷ 溶液の質量 × 100。",
+          "tex": "\\frac{72.0}{1000} \\times 100 = 7.20\\,\\%"
+        },
+        {
+          "title": "答え",
+          "text": "シ $=7$、スセ $=20$。"
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "label": "(5)",
+      "statement": "この滴定に用いる指示薬として最も適当なものを、次の①〜④のうちから一つ選べ。",
+      "answer": {
+        "type": "choice",
+        "value": "フェノールフタレイン",
+        "choices": [
+          "メチルオレンジ",
+          "メチルレッド",
+          "ブロモチモールブルー（BTB）",
+          "フェノールフタレイン"
+        ]
+      },
+      "points": 2,
+      "goal": "中和点のpHと指示薬の関係を理解する",
+      "skillType": "knowledge",
+      "steps": [
+        {
+          "title": "中和点の液性",
+          "text": "弱酸（酢酸）を強塩基（水酸化ナトリウム）で滴定すると、中和点には塩 $\\ce{CH3COONa}$ ができる。この塩は加水分解して、水溶液は塩基性になる。",
+          "tex": "\\ce{CH3COO^- + H2O <=> CH3COOH + OH^-}"
+        },
+        {
+          "title": "指示薬の選択",
+          "text": "中和点（$\\mathrm{pH}$ が約 $9$）が変色域に入る指示薬を選ぶ。フェノールフタレインの変色域は $\\mathrm{pH}\\ 8.0 \\sim 9.8$。他の3つの変色域は酸性〜中性側にある。"
+        },
+        {
+          "title": "答え",
+          "text": "④（フェノールフタレイン）。"
+        }
+      ]
+    }
+  ],
+  "source": "original",
+  "verification": {
+    "method": "sympy",
+    "note": "物質量・濃度・質量%を sympy で独立に計算。中和点のpHは酢酸ナトリウムの加水分解から概算し、各指示薬の変色域と比較",
+    "code": "\ndef sci(v):\n    e = int(floor(log(v, 10)))\n    mant = f'{float(v/10**e):.2f}'\n    a, b = mant.split('.')\n    return a, b, -e\ndef two(v):\n    a, b = f'{float(v):.2f}'.split('.')\n    return a, b\nn = Rational('0.100') * Rational('12.0') / 1000\ncB = n / (Rational('10.0') / 1000)\ncA = cB * (Rational('100') / Rational('10.0'))\npct = cA * Rational('60.0') / (1000 * Rational('1.00')) * 100\na1, b1, e1 = sci(n)\na2, b2, e2 = sci(cB)\na3, b3 = two(cA)\na4, b4 = two(pct)\n# 中和点のpH（酢酸の Ka = 2.7e-5 とする概算）。体積は 10.0 + 12.0 mL\nC = n / ((Rational('10.0') + Rational('12.0')) / 1000)\nKh = 1e-14 / 2.7e-5\npH = 14 + float(log(sqrt(Kh * float(C)), 10))\nranges = {'メチルオレンジ': (3.1, 4.4), 'メチルレッド': (4.2, 6.3), 'ブロモチモールブルー（BTB）': (6.0, 7.6), 'フェノールフタレイン': (8.0, 9.8)}\nok = [k for k, (lo, hi) in ranges.items() if lo <= pH <= hi]\nassert ok == ['フェノールフタレイン'], (pH, ok)\nresult = {\n 'p1': {'ア': a1, 'イウ': b1, 'エ': e1},\n 'p2': {'オ': a2, 'カキ': b2, 'ク': e2},\n 'p3': {'ケ': a3, 'コサ': b3},\n 'p4': {'シ': a4, 'スセ': b4},\n 'p5': ok[0],\n}\n"
+  }
+}
