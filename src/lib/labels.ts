@@ -19,8 +19,11 @@ export const EXAM_LABEL: Record<ExamType, string> = {
   univ: '大学別',
 }
 
-/** ホーム画面の試験選択に出す区分（大学別は後日追加） */
-export const EXAM_CHOICES: ExamType[] = ['kyotsu', 'national', 'private']
+/**
+ * 単元別の試験選択に出す区分（大学別は後日追加）。
+ * 共通テストは「共通テスト演習」（時間を計って大問を解く）に一本化したため、ここには出さない
+ */
+export const EXAM_CHOICES: ExamType[] = ['national', 'private']
 
 /** 国公立・私立はレベルを選ぶ。共通テストは選ばない */
 export const EXAM_HAS_LEVEL: Record<ExamType, boolean> = {
