@@ -1,0 +1,16 @@
+{
+  "id": "math-quad-min-001",
+  "subject": "math",
+  "unit": "数学I 二次関数",
+  "exam": "kyotsu",
+  "level": 1,
+  "statement": "2次関数 $f(x) = x^2 - 4x + 3$ の最小値を求めよ。",
+  "answer": { "type": "number", "value": -1 },
+  "steps": [
+    { "title": "平方完成する", "text": "$x^2 - 4x$ に $(\\frac{4}{2})^2 = 4$ を足して引く。", "tex": "f(x) = (x-2)^2 - 4 + 3 = (x-2)^2 - 1" },
+    { "title": "頂点を読む", "text": "$(x-2)^2 \\ge 0$ なので、$x = 2$ のとき最小になる。", "tex": "f(2) = -1" },
+    { "title": "答え", "text": "最小値は $-1$（$x=2$ のとき）。" }
+  ],
+  "source": "original",
+  "verification": { "method": "sympy", "note": "f(2) と f'(x)=0 の解で検算" }
+}

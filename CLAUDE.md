@@ -1,0 +1,31 @@
+# 入試トレーニング（大学入試 数学・物理・化学）
+
+スマホ縦画面で、手書き・計算・入力で問題を解き、途中式つき解説とコード製の解説アニメで学ぶ PWA。
+開発者はスマホだけで Claude に指示して開発する。指示は短い日本語が来る前提で、迷ったら小さく作って動かして見せる。
+
+## 技術構成
+- Vite + React + TypeScript、PWA（vite-plugin-pwa）、数式は KaTeX（mhchem で化学式）
+- バックエンドなし。進捗は将来 IndexedDB（端末内）に保存
+- デプロイは Cloudflare Pages（ビルド `npm run build`、出力 `dist`）。ブランチごとにプレビューURLが出る
+
+## コマンド
+- `npm test` 問題データの形式チェックと判定ロジックのテスト
+- `npm run typecheck` / `npm run build` / `npm run lint`
+- 環境変数 `NODE_ENV=production` だと devDependencies が入らない。入れる時は `NODE_ENV=development npm install --include=dev`
+
+## 問題データ（最重要）
+- `src/data/problems/<id>.json` を足すだけで自動登録される。ファイル名は `<id>.json`
+- 形式は `src/types.ts`。`src/lib/validate.ts` と `npm test` が検証する。壊れたデータはテストで落とす
+- 区分: `exam`（kyotsu 共通テスト / national 国公立 / private 私立 / univ 大学別）、`level` 1基礎〜5難関
+- 大学別は `src/data/universities/<id>.json` に傾向メモ（形式・頻出分野・難度）を置き、`universityProfile` で参照
+- **実際の過去問は収録しない（著作権）。`source` は常に `original`。** 傾向に沿ったオリジナル問題だけ作る
+- 解説は必須。`steps[]` に途中式つきで書く。文中は `$...$`、独立行は `tex`、化学式は `\ce{}`
+- **正確性が最優先。** 問題を作ったら独立にもう一度解き直して答えを照合し、`verification` に検算方法を書く。物化は単位と有効数字も確認する
+
+## UI 方針
+- 縦画面・片手操作、タップ領域は 44px 以上、ライト/ダーク両対応、`env(safe-area-inset-*)` を考慮
+- 解説動画は mp4 ではなく、JSON の台本（シーン列）をアプリ内で再生する方式にする（Phase 3）
+
+## ロードマップ
+0 雛形（済）→ 1 数学1単元の本格版（数式キーボード・同値判定）→ 2 手書きパッド・電卓・復習 →
+3 解説アニメ → 4 物理/化学の図・単位 → 5 AI 添削（Workers 経由で API キーを隠す）

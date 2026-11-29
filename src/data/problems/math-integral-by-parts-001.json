@@ -1,0 +1,16 @@
+{
+  "id": "math-integral-by-parts-001",
+  "subject": "math",
+  "unit": "数学III 積分",
+  "exam": "national",
+  "level": 3,
+  "statement": "定積分 $\\displaystyle \\int_0^1 x e^x \\, dx$ の値を求めよ。",
+  "answer": { "type": "number", "value": 1 },
+  "steps": [
+    { "title": "部分積分を使う", "text": "$u = x,\\ v' = e^x$ とおくと $u' = 1,\\ v = e^x$。", "tex": "\\int_0^1 x e^x dx = \\left[ x e^x \\right]_0^1 - \\int_0^1 e^x dx" },
+    { "title": "それぞれ計算する", "text": "第1項は $1\\cdot e - 0 = e$、第2項は $e - 1$。", "tex": "= e - (e - 1)" },
+    { "title": "答え", "text": "値は $1$。" }
+  ],
+  "source": "original",
+  "verification": { "method": "sympy", "note": "integrate(x*exp(x),(x,0,1)) == 1" }
+}
