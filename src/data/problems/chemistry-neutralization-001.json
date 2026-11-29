@@ -1,17 +1,41 @@
 {
   "id": "chemistry-neutralization-001",
+  "title": "中和に必要な酸の体積",
+  "goal": "中和滴定の量計算ができる",
+  "skillType": "technique",
   "subject": "chemistry",
   "unit": "理論化学 酸と塩基",
   "exam": "private",
   "level": 2,
   "statement": "$0.50\\,\\mathrm{mol/L}$ の水酸化ナトリウム水溶液 $200\\,\\mathrm{mL}$ を過不足なく中和するのに、$0.25\\,\\mathrm{mol/L}$ の硫酸は何 $\\mathrm{mL}$ 必要か。",
-  "answer": { "type": "number", "value": 200, "tolerance": 0.5, "unit": "mL" },
+  "answer": {
+    "type": "number",
+    "value": 200,
+    "tolerance": 0.5,
+    "unit": "mL"
+  },
   "steps": [
-    { "title": "反応式", "text": "硫酸は2価の酸、水酸化ナトリウムは1価の塩基。", "tex": "\\ce{H2SO4 + 2NaOH -> Na2SO4 + 2H2O}" },
-    { "title": "OH⁻ の物質量", "text": "$0.50 \\times \\frac{200}{1000} = 0.10\\,\\mathrm{mol}$" },
-    { "title": "H⁺ の物質量と等しくする", "text": "硫酸を $V\\,\\mathrm{L}$ とすると、$2 \\times 0.25 \\times V = 0.10$ より $V = 0.20\\,\\mathrm{L}$。" },
-    { "title": "答え", "text": "$200\\,\\mathrm{mL}$。" }
+    {
+      "title": "反応式",
+      "text": "硫酸は2価の酸、水酸化ナトリウムは1価の塩基。",
+      "tex": "\\ce{H2SO4 + 2NaOH -> Na2SO4 + 2H2O}"
+    },
+    {
+      "title": "OH⁻ の物質量",
+      "text": "$0.50 \\times \\frac{200}{1000} = 0.10\\,\\mathrm{mol}$"
+    },
+    {
+      "title": "H⁺ の物質量と等しくする",
+      "text": "硫酸を $V\\,\\mathrm{L}$ とすると、$2 \\times 0.25 \\times V = 0.10$ より $V = 0.20\\,\\mathrm{L}$。"
+    },
+    {
+      "title": "答え",
+      "text": "$200\\,\\mathrm{mL}$。"
+    }
   ],
   "source": "original",
-  "verification": { "method": "numeric", "note": "2*0.25*V = 0.50*0.2 -> V=0.2 L" }
+  "verification": {
+    "method": "numeric",
+    "note": "2*0.25*V = 0.50*0.2 -> V=0.2 L"
+  }
 }

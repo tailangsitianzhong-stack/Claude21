@@ -1,0 +1,19 @@
+{
+  "id": "math-quad-range-001",
+  "title": "定義域つきの最小値",
+  "goal": "2次関数の最大・最小を求められる",
+  "skillType": "technique",
+  "subject": "math",
+  "unit": "数学I 二次関数",
+  "exam": "kyotsu",
+  "level": 2,
+  "statement": "$0 \\le x \\le 3$ のとき、2次関数 $f(x) = -x^2 + 2x + 1$ の最小値を求めよ。",
+  "answer": { "type": "number", "value": -2 },
+  "steps": [
+    { "title": "平方完成して頂点を調べる", "text": "上に凸の放物線で、頂点は $x=1$。", "tex": "f(x) = -(x-1)^2 + 2" },
+    { "title": "定義域の端と比べる", "text": "上に凸なので、最小値は頂点から遠い端でとる。$x=1$ からの距離は、$x=0$ で $1$、$x=3$ で $2$。", "tex": "f(0) = 1, \\quad f(3) = -9 + 6 + 1 = -2" },
+    { "title": "答え", "text": "最小値は $-2$（$x=3$ のとき）。最大値は頂点の $2$（$x=1$ のとき）。" }
+  ],
+  "source": "original",
+  "verification": { "method": "sympy", "note": "f(0)=1, f(1)=2, f(3)=-2 を確認" }
+}

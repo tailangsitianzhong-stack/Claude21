@@ -14,6 +14,8 @@ export function ProblemView({ problem, onBack }: { problem: Problem; onBack: () 
   return (
     <main className="screen">
       <button className="back" onClick={onBack}>← 一覧へ</button>
+      <h1 className="problem-title"><RichText text={problem.title} /></h1>
+      <p className="meta">目標: {problem.goal}</p>
       <p className="meta">
         {SUBJECT_LABEL[problem.subject]} / {problem.unit} / {EXAM_LABEL[problem.exam]} / {LEVEL_LABEL[problem.level]}
       </p>

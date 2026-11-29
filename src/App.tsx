@@ -1,68 +1,170 @@
-import { useState } from 'react'
 import { ProblemView } from './components/ProblemView'
 import { RichText } from './components/RichText'
-import { EXAM_LABEL, LEVEL_LABEL, SUBJECT_LABEL } from './lib/labels'
+import {
+  EXAM_CHOICES, EXAM_HAS_LEVEL, EXAM_LABEL, LEVEL_DESC, LEVEL_LABEL, LEVELS, SKILL_LABEL, SUBJECT_ICON, SUBJECT_LABEL,
+} from './lib/labels'
 import { PROBLEMS } from './lib/problems'
-import type { ExamType, Level, Subject } from './types'
+import { useNav, type Nav } from './lib/useNav'
+import type { ExamType, Level, Problem, Subject } from './types'
 
-type Filter<T> = T | 'all'
+const SUBJECTS: Subject[] = ['math', 'physics', 'chemistry']
 
 export default function App() {
-  const [openId, setOpenId] = useState<string | null>(null)
-  const [subject, setSubject] = useState<Filter<Subject>>('all')
-  const [exam, setExam] = useState<Filter<ExamType>>('all')
-  const [level, setLevel] = useState<Filter<Level>>('all')
+  const [nav, go] = useNav()
 
-  const open = PROBLEMS.find((p) => p.id === openId)
-  if (open) return <ProblemView problem={open} onBack={() => setOpenId(null)} />
+  const open = PROBLEMS.find((p) => p.id === nav.problemId)
+  if (open) return <ProblemView problem={open} onBack={() => history.back()} />
 
-  const list = PROBLEMS.filter(
-    (p) => (subject === 'all' || p.subject === subject) && (exam === 'all' || p.exam === exam) && (level === 'all' || p.level === level),
-  )
+  const { subject, exam, level } = nav
+  const needsLevel = exam !== undefined && EXAM_HAS_LEVEL[exam]
+
+  // 絞り込みが済んだら問題一覧、途中なら次の選択画面
+  if (subject && exam && (!needsLevel || level)) {
+    const list = PROBLEMS.filter(
+      (p) => p.subject === subject && p.exam === exam && (!needsLevel || p.level === level),
+    )
+    return (
+      <main className="screen">
+        <Crumbs nav={nav} go={go} />
+        <h1>目標を選ぼう</h1>
+        {list.length === 0 && <p className="empty">この条件の問題はまだありません。準備中です。</p>}
+        {groupByGoal(list).map((g) => (
+          <section key={g.goal} className="goal">
+            <h2 className="goal-title">{g.goal}</h2>
+            <p className="meta">{g.unit}・{g.problems.length}問</p>
+            <ul className="list">
+              {g.problems.map((p) => (
+                <li key={p.id}>
+                  <button className="card item" onClick={() => go({ ...nav, problemId: p.id })}>
+                    <span className="item-title"><RichText text={p.title} /></span>
+                    <span className="badges">
+                      <span className={`badge ${p.skillType}`}>{SKILL_LABEL[p.skillType]}</span>
+                      {!needsLevel && <span className="badge">{LEVEL_LABEL[p.level]}</span>}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </main>
+    )
+  }
+
+  if (subject && exam) {
+    return (
+      <main className="screen">
+        <Crumbs nav={nav} go={go} />
+        <h1>レベルを選ぼう</h1>
+        <div className="choices">
+          {LEVELS.map((lv) => (
+            <Choice
+              key={lv}
+              title={LEVEL_LABEL[lv]}
+              desc={LEVEL_DESC[lv]}
+              count={count(subject, exam, lv)}
+              onClick={() => go({ subject, exam, level: lv })}
+            />
+          ))}
+        </div>
+      </main>
+    )
+  }
+
+  if (subject) {
+    return (
+      <main className="screen">
+        <Crumbs nav={nav} go={go} />
+        <h1>試験を選ぼう</h1>
+        <div className="choices">
+          {EXAM_CHOICES.map((ex) => (
+            <Choice
+              key={ex}
+              title={EXAM_LABEL[ex]}
+              desc={EXAM_HAS_LEVEL[ex] ? 'このあとレベルを選びます' : undefined}
+              count={count(subject, ex)}
+              onClick={() => go({ subject, exam: ex })}
+            />
+          ))}
+        </div>
+      </main>
+    )
+  }
 
   return (
     <main className="screen">
       <h1>入試トレーニング</h1>
-      <Chips label="教科" value={subject} onChange={setSubject} options={SUBJECT_LABEL} />
-      <Chips label="試験" value={exam} onChange={setExam} options={EXAM_LABEL} />
-      <Chips label="レベル" value={level} onChange={setLevel} options={LEVEL_LABEL} numeric />
-      <ul className="list">
-        {list.map((p) => (
-          <li key={p.id}>
-            <button className="card item" onClick={() => setOpenId(p.id)}>
-              <span className="meta">
-                {SUBJECT_LABEL[p.subject]} · {EXAM_LABEL[p.exam]} · {LEVEL_LABEL[p.level]}
-              </span>
-              <RichText text={p.statement} />
-            </button>
-          </li>
+      <p className="lead">教科を選ぼう</p>
+      <div className="choices">
+        {SUBJECTS.map((s) => (
+          <Choice
+            key={s}
+            icon={SUBJECT_ICON[s]}
+            title={SUBJECT_LABEL[s]}
+            count={PROBLEMS.filter((p) => p.subject === s).length}
+            onClick={() => go({ subject: s })}
+          />
         ))}
-        {list.length === 0 && <li className="meta">該当する問題がありません</li>}
-      </ul>
+      </div>
     </main>
   )
 }
 
-function Chips<T extends string | number>({
-  label, value, onChange, options, numeric,
-}: {
-  label: string
-  value: Filter<T>
-  onChange: (v: Filter<T>) => void
-  options: Record<T, string>
-  numeric?: boolean
+/** 目標（goal）ごとにまとめる。並びは単元 → 最初の問題ID順、グループ内はレベル順 */
+function groupByGoal(list: Problem[]) {
+  const map = new Map<string, { goal: string; unit: string; problems: Problem[] }>()
+  for (const p of list) {
+    const g = map.get(p.goal) ?? { goal: p.goal, unit: p.unit, problems: [] }
+    g.problems.push(p)
+    map.set(p.goal, g)
+  }
+  const groups = [...map.values()]
+  for (const g of groups) g.problems.sort((a, b) => a.level - b.level || a.id.localeCompare(b.id))
+  return groups.sort((a, b) => a.unit.localeCompare(b.unit, 'ja') || a.problems[0].id.localeCompare(b.problems[0].id))
+}
+
+function count(subject: Subject, exam: ExamType, level?: Level) {
+  return PROBLEMS.filter((p) => p.subject === subject && p.exam === exam && (level === undefined || p.level === level)).length
+}
+
+function Choice({ icon, title, desc, count, onClick }: {
+  icon?: string
+  title: string
+  desc?: string
+  count: number
+  onClick: () => void
 }) {
   return (
-    <div className="chips" role="group" aria-label={label}>
-      <button className={value === 'all' ? 'chip on' : 'chip'} onClick={() => onChange('all')}>{label}: すべて</button>
-      {(Object.keys(options) as string[]).map((k) => {
-        const key = (numeric ? Number(k) : k) as T
-        return (
-          <button key={k} className={value === key ? 'chip on' : 'chip'} onClick={() => onChange(key)}>
-            {options[key]}
-          </button>
-        )
-      })}
-    </div>
+    <button className="card choice" onClick={onClick}>
+      {icon && <span className="choice-icon" aria-hidden>{icon}</span>}
+      <span className="choice-body">
+        <span className="choice-title">{title}</span>
+        {desc && <span className="choice-desc">{desc}</span>}
+      </span>
+      <span className="choice-count">{count}問</span>
+    </button>
+  )
+}
+
+/** ホーム › 数学 › 国公立 › 応用 のパンくず。各項目をタップするとその階層に戻れる */
+function Crumbs({ nav, go }: { nav: Nav; go: (n: Nav) => void }) {
+  const { subject, exam, level } = nav
+  const items: { label: string; to: Nav }[] = [{ label: 'ホーム', to: {} }]
+  if (subject) items.push({ label: SUBJECT_LABEL[subject], to: { subject } })
+  if (subject && exam) items.push({ label: EXAM_LABEL[exam], to: { subject, exam } })
+  if (subject && exam && level && EXAM_HAS_LEVEL[exam]) items.push({ label: LEVEL_LABEL[level], to: { subject, exam, level } })
+  return (
+    <nav className="crumbs" aria-label="現在の位置">
+      {items.map((it, i) => (
+        <span key={it.label} className="crumb-wrap">
+          {i > 0 && <span className="sep">›</span>}
+          {i === items.length - 1 ? (
+            <span className="crumb now">{it.label}</span>
+          ) : (
+            <button className="crumb" onClick={() => go(it.to)}>{it.label}</button>
+          )}
+        </span>
+      ))}
+    </nav>
   )
 }
