@@ -7,6 +7,7 @@
 - Vite + React + TypeScript、PWA（vite-plugin-pwa）、数式は KaTeX（mhchem で化学式）
 - バックエンドなし。進捗は将来 IndexedDB（端末内）に保存
 - デプロイは Cloudflare の Workers Builds（`wrangler.jsonc` で `dist/` を静的配信）。ビルドコマンド `npm run build`、デプロイコマンド `npx wrangler deploy`、変数 `NODE_VERSION=22`
+- 公開は2通り: Cloudflare の Git 連携による自動ビルドと、GitHub Actions の `deploy.yml`（`main` への統合で `wrangler deploy`。リポジトリの Secrets に `CLOUDFLARE_API_TOKEN` と `CLOUDFLARE_ACCOUNT_ID` が必要。未設定ならスキップする）。Git 連携が止まっても後者で公開できる
 - **本番ブランチは `main`**。`main` への統合（PR）のたびに自動でビルド・公開される。公開URLは返信にだけ書く（リポジトリは公開設定のため `CLAUDE.md` には書かない）
 - 統合しても公開版が変わらない時は、Cloudflare の「設定 → ビルド」で Git 接続が切れていないか（「Git アカウントから切断されています」の表示）と、本番ブランチが `main` かを確認する。接続を直すと、次の `main` へのプッシュでビルドが始まる
 
