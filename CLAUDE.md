@@ -10,6 +10,7 @@
 
 ## コマンド
 - `npm test` 問題データの形式チェックと判定ロジックのテスト
+- `python3 scripts/verify.py`（要 `pip install sympy lark`）全問題の答えを sympy で検算。CI でも実行する
 - `npm run typecheck` / `npm run build` / `npm run lint`
 - 環境変数 `NODE_ENV=production` だと devDependencies が入らない。入れる時は `NODE_ENV=development npm install --include=dev`
 
@@ -21,6 +22,9 @@
 - **実際の過去問は収録しない（著作権）。`source` は常に `original`。** 傾向に沿ったオリジナル問題だけ作る
 - 一覧には問題文ではなく `title`（ミニタイトル、30字以内）を出し、`goal`（得たい目標。同じ文言の問題が1グループにまとまる）ごとに分ける。`skillType` は knowledge（知識・公式の理解）か technique（解法・計算の技術）。goal の文言は既存のものを再利用してグループを増やしすぎない
 - 解説は必須。`steps[]` に途中式つきで書く。文中は `$...$`、独立行は `tex`、化学式は `\ce{}`
+- 答えの種類（`answer.type`）: `number`（分数・全角も可、`tolerance` と `unit` 任意）/ `expr`（LaTeX。MathLive で入力し、展開・因数分解など形が違っても同値なら正解）/ `choice`（選択肢は `$..$` 可）/ `mark`（共通テスト風。`statement` に `[[ア]]` と書くと枠で表示され、ラベルの字数が桁数。`[[イウ]]` は2桁）
+- `verification.code` は、問題文から答えを**独立に**計算する Python(sympy) のコードで、最後に `result` へ代入する（number は数値、expr は式、mark は `{'ア': 3}`）。`verify.py` が答えと照合する。選択式など機械検算できないものだけ `method: manual`
+- 注意: 検算が保証するのは最終的な答えだけ。途中式・解説の文章は人（と Claude の見直し）で確認する
 - **正確性が最優先。** 問題を作ったら独立にもう一度解き直して答えを照合し、`verification` に検算方法を書く。物化は単位と有効数字も確認する
 
 ## UI 方針
@@ -30,5 +34,5 @@
 - 解説動画は mp4 ではなく、JSON の台本（シーン列）をアプリ内で再生する方式にする（Phase 3）
 
 ## ロードマップ
-0 雛形（済）→ 1 数学1単元の本格版（数式キーボード・同値判定）→ 2 手書きパッド・電卓・復習 →
+0 雛形（済）→ 1 数学1単元の本格版（数式キーボード・同値判定・穴埋め・数II微分11問。済）→ 2 手書きパッド（途中式を書く場所）・電卓・復習 →
 3 解説アニメ → 4 物理/化学の図・単位 → 5 AI 添削（Workers 経由で API キーを隠す）

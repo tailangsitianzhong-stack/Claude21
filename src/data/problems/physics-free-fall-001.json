@@ -33,6 +33,7 @@
   "source": "original",
   "verification": {
     "method": "numeric",
-    "note": "sqrt(2*19.6/9.8)=2"
+    "note": "sqrt(2*19.6/9.8)=2",
+    "code": "result = sqrt(2*Rational('19.6')/Rational('9.8'))"
   }
 }

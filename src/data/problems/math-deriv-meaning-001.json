@@ -1,0 +1,41 @@
+{
+  "id": "math-deriv-meaning-001",
+  "title": "微分係数が表すもの",
+  "goal": "微分と変化率の意味を理解する",
+  "skillType": "knowledge",
+  "subject": "math",
+  "unit": "数学II 微分",
+  "exam": "kyotsu",
+  "level": 1,
+  "statement": "関数 $f(x)$ の微分係数 $f'(a)$ が表すものとして正しいものを選べ。",
+  "answer": {
+    "type": "choice",
+    "value": "曲線 $y = f(x)$ 上の点 $(a, f(a))$ における接線の傾き",
+    "choices": [
+      "$x = a$ のときの $f(x)$ の値",
+      "曲線 $y = f(x)$ 上の点 $(a, f(a))$ における接線の傾き",
+      "曲線 $y = f(x)$ と $x$ 軸で囲まれた部分の面積",
+      "$x$ が $0$ から $a$ まで変化するときの平均変化率"
+    ]
+  },
+  "steps": [
+    {
+      "title": "定義",
+      "text": "$f'(a)$ は、$x$ が $a$ から $a + h$ まで変化するときの平均変化率で、$h \\to 0$ としたときの極限値。",
+      "tex": "f'(a) = \\lim_{h \\to 0} \\frac{f(a+h) - f(a)}{h}"
+    },
+    {
+      "title": "図形的な意味",
+      "text": "平均変化率は2点を結ぶ直線（割線）の傾き。$h \\to 0$ とすると、点 $(a, f(a))$ での接線の傾きになる。"
+    },
+    {
+      "title": "答え",
+      "text": "接線の傾き。（$f(a)$ は関数の値、面積は積分で表す。）"
+    }
+  ],
+  "source": "original",
+  "verification": {
+    "method": "manual",
+    "note": "定義と接線の傾きの関係（教科書の定義どおり）"
+  }
+}

@@ -31,6 +31,7 @@
   "source": "original",
   "verification": {
     "method": "sympy",
-    "note": "f(2) と f'(x)=0 の解で検算"
+    "note": "f(2) と f'(x)=0 の解で検算",
+    "code": "f = x**2 - 4*x + 3\nresult = min(f.subs(x, c) for c in solve(diff(f, x), x))"
   }
 }

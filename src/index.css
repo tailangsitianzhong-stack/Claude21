@@ -54,3 +54,19 @@ h3 { font-size: 1rem; margin: 0 0 4px; }
 .badge.knowledge { border-color: #1c7ed6; color: #1c7ed6; }
 .badge.technique { border-color: #e8590c; color: #e8590c; }
 .problem-title { font-size: 1.15rem; margin: 0; }
+.blank-box { display: inline-block; min-width: 2.2em; margin: 0 2px; padding: 0 6px; border: 1.5px solid var(--text); border-radius: 4px; text-align: center; font-weight: 600; line-height: 1.5; }
+.options { display: flex; flex-direction: column; gap: 8px; }
+.option { min-height: 48px; padding: 10px 12px; text-align: left; font: inherit; color: var(--text); background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px; }
+.option.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
+.blanks { display: flex; flex-direction: column; gap: 10px; }
+.blank-row { display: flex; align-items: center; gap: 10px; }
+.blank-label { display: inline-block; min-width: 2.6em; text-align: center; padding: 2px 6px; border: 1.5px solid var(--text); border-radius: 4px; font-weight: 600; }
+.blank-input { min-height: 48px; font: inherit; font-size: 1.3rem; letter-spacing: 0.4em; text-align: center; border-radius: 10px; border: 1.5px solid var(--line); background: var(--bg); color: var(--text); }
+.blank-input.right { border-color: var(--ok); }
+.blank-input.wrong { border-color: var(--ng); }
+.blank-row .right { color: var(--ok); font-weight: 700; }
+.blank-row .wrong { color: var(--ng); font-weight: 700; }
+.mathinput, .mathinput-loading { min-height: 56px; }
+.mathinput-loading { display: flex; align-items: center; color: var(--sub); }
+math-field { display: block; width: 100%; min-height: 56px; font-size: 1.4rem; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+.primary:disabled { opacity: 0.6; }

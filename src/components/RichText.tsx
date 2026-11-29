@@ -12,7 +12,7 @@ const LEADING_PUNCT = /^[。、．，）」』】,.)]+/
 
 /** $...$ をインライン数式として描画する文章 */
 export function RichText({ text }: { text: string }) {
-  const parts = text.split(/(\$[^$]+\$)/g)
+  const parts = text.split(/(\$[^$]+\$|\[\[[^\]]+\]\])/g)
   const nodes = []
   for (let i = 0; i < parts.length; i++) {
     const part = parts[i]
@@ -26,6 +26,8 @@ export function RichText({ text }: { text: string }) {
           {punct}
         </span>,
       )
+    } else if (part.startsWith('[[') && part.endsWith(']]')) {
+      nodes.push(<span key={i} className="blank-box">{part.slice(2, -2)}</span>)
     } else if (part) {
       nodes.push(<span key={i}>{part}</span>)
     }

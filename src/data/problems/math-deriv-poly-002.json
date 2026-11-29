@@ -1,0 +1,36 @@
+{
+  "id": "math-deriv-poly-002",
+  "title": "3次式の導関数",
+  "goal": "多項式を微分できる",
+  "skillType": "technique",
+  "subject": "math",
+  "unit": "数学II 微分",
+  "exam": "national",
+  "level": 1,
+  "statement": "$f(x) = 2x^3 - 5x^2 + 4x - 7$ の導関数 $f'(x)$ を求めよ。",
+  "answer": {
+    "type": "expr",
+    "value": "6x^2-10x+4"
+  },
+  "steps": [
+    {
+      "title": "各項を微分する",
+      "text": "$(x^n)' = n x^{n-1}$ を使う。$-7$ は定数なので $0$。"
+    },
+    {
+      "title": "計算",
+      "text": "$2x^3 \\to 6x^2$、$-5x^2 \\to -10x$、$4x \\to 4$。",
+      "tex": "f'(x) = 6x^2 - 10x + 4"
+    },
+    {
+      "title": "答え",
+      "text": "$f'(x) = 6x^2 - 10x + 4$。"
+    }
+  ],
+  "source": "original",
+  "verification": {
+    "method": "sympy",
+    "note": "diff で直接計算",
+    "code": "result = diff(2*x**3 - 5*x**2 + 4*x - 7, x)"
+  }
+}

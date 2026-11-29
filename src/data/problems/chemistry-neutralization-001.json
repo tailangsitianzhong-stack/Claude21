@@ -36,6 +36,7 @@
   "source": "original",
   "verification": {
     "method": "numeric",
-    "note": "2*0.25*V = 0.50*0.2 -> V=0.2 L"
+    "note": "2*0.25*V = 0.50*0.2 -> V=0.2 L",
+    "code": "V = symbols('V')\nresult = solve(Eq(2*Rational('0.25')*V, Rational('0.50')*Rational('0.2')), V)[0]*1000"
   }
 }

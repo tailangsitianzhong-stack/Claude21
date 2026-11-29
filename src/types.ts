@@ -10,7 +10,7 @@ export type Answer =
   | { type: 'number'; value: number; tolerance?: number; unit?: string }
   | { type: 'expr'; value: string } // LaTeX。判定は Phase 1 で MathLive Compute Engine
   | { type: 'choice'; value: string; choices: string[] }
-  | { type: 'mark'; blanks: { label: string; value: string }[] } // 共通テスト風 ア・イ・ウ
+  | { type: 'mark'; blanks: { label: string; value: string }[] } // 共通テスト風。ラベルの字数 = 桁数（ア=1桁、イウ=2桁）
 
 export interface Step {
   title: string
@@ -42,7 +42,15 @@ export interface Problem {
   /** 出題の元。実際の過去問は収録しないため、常に original */
   source: 'original'
   /** 検算の方法。CI で検証する対象を決める */
-  verification: { method: 'sympy' | 'numeric' | 'manual'; note?: string }
+  verification: {
+    method: 'sympy' | 'numeric' | 'manual'
+    note?: string
+    /**
+     * 問題文から答えを独立に計算する Python(sympy) のコード。最後に変数 result へ代入する。
+     * number は数値、expr は式、mark は {ラベル: 数字} を返す。scripts/verify.py が答えと照合する
+     */
+    code?: string
+  }
 }
 
 export interface UniversityProfile {

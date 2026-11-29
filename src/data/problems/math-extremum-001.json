@@ -1,0 +1,49 @@
+{
+  "id": "math-extremum-001",
+  "title": "極大値と極小値",
+  "goal": "増減から極値・最大最小を求められる",
+  "skillType": "technique",
+  "subject": "math",
+  "unit": "数学II 微分",
+  "exam": "kyotsu",
+  "level": 2,
+  "statement": "$f(x) = x^3 - 3x + 1$ の極大値は [[ア]]、極小値は $-$ [[イ]] である。",
+  "answer": {
+    "type": "mark",
+    "blanks": [
+      {
+        "label": "ア",
+        "value": "3"
+      },
+      {
+        "label": "イ",
+        "value": "1"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "f′(x) = 0 を解く",
+      "text": "$f'(x) = 3x^2 - 3 = 3(x-1)(x+1)$ より $x = -1,\\ 1$。"
+    },
+    {
+      "title": "増減を調べる",
+      "text": "$x < -1$ で $f' > 0$、$-1 < x < 1$ で $f' < 0$、$x > 1$ で $f' > 0$。よって $x=-1$ で極大、$x=1$ で極小。"
+    },
+    {
+      "title": "値を求める",
+      "text": "$x=-1,\\ 1$ をそれぞれ代入する。",
+      "tex": "f(-1) = -1 + 3 + 1 = 3, \\qquad f(1) = 1 - 3 + 1 = -1"
+    },
+    {
+      "title": "答え",
+      "text": "極大値 $3$（ア $=3$）、極小値 $-1$（イ $=1$）。"
+    }
+  ],
+  "source": "original",
+  "verification": {
+    "method": "sympy",
+    "note": "極値を sympy で確認（f″の符号も確認）",
+    "code": "f = x**3 - 3*x + 1\nassert diff(f, x, 2).subs(x, -1) < 0 and diff(f, x, 2).subs(x, 1) > 0\nresult = {'ア': f.subs(x, -1), 'イ': -f.subs(x, 1)}"
+  }
+}

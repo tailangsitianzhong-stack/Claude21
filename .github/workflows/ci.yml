@@ -11,6 +11,11 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install sympy lark
+      - run: python scripts/verify.py
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
