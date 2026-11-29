@@ -103,6 +103,9 @@ export function ResultView({ set, attemptId, go, crumbs }: {
         )
       })}
 
+      {Object.values(attempt.parts).some((s) => s.earned < s.possible) && (
+        <button className="secondary" onClick={() => go({ review: true })}>間違えた小問を復習する</button>
+      )}
       <button
         className="primary"
         onClick={() => {

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { checkAnswer, type AnswerInput as Value, type CheckResult } from '../lib/check'
 import type { Problem } from '../types'
+import { recordResult } from '../lib/review'
 import { AnswerInput } from './AnswerInput'
 
 /** 単元別の1問用。入力して「答え合わせ」で即判定する */
@@ -13,7 +14,9 @@ export function AnswerForm({ problem }: { problem: Problem }) {
   const submit = async () => {
     setBusy(true)
     try {
-      setResult(await checkAnswer(answer, value))
+      const r = await checkAnswer(answer, value)
+      setResult(r)
+      recordResult({ kind: 'problem', id: problem.id }, r.correct) // 復習のために結果を残す
     } finally {
       setBusy(false)
     }

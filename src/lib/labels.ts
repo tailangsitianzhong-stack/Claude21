@@ -13,7 +13,6 @@ export const SUBJECT_ICON: Record<Subject, string> = {
 }
 
 export const EXAM_LABEL: Record<ExamType, string> = {
-  kyotsu: '共通テスト',
   national: '国公立',
   private: '私立',
   univ: '大学別',
@@ -27,7 +26,6 @@ export const EXAM_CHOICES: ExamType[] = ['national', 'private']
 
 /** 国公立・私立はレベルを選ぶ。共通テストは選ばない */
 export const EXAM_HAS_LEVEL: Record<ExamType, boolean> = {
-  kyotsu: false,
   national: true,
   private: true,
   univ: true,

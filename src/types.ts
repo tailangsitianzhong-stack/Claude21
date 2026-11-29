@@ -1,7 +1,7 @@
 export type Subject = 'math' | 'physics' | 'chemistry'
 
-/** 試験区分。univ は「特定大学の出題傾向に合わせたオリジナル問題」 */
-export type ExamType = 'kyotsu' | 'national' | 'private' | 'univ'
+/** 試験区分（単元別の問題）。univ は「特定大学の出題傾向に合わせたオリジナル問題」。共通テストは大問セット（ExamSet）で扱う */
+export type ExamType = 'national' | 'private' | 'univ'
 
 /** 1=基礎 2=標準 3=応用 4=発展 5=難関 */
 export type Level = 1 | 2 | 3 | 4 | 5

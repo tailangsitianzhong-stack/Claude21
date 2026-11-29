@@ -1,7 +1,7 @@
 import type { Answer, ExamSet, Problem } from '../types.ts'
 
 const SUBJECTS = ['math', 'physics', 'chemistry']
-const EXAMS = ['kyotsu', 'national', 'private', 'univ']
+const EXAMS = ['national', 'private', 'univ']
 const ANSWER_TYPES = ['number', 'expr', 'choice', 'mark']
 const SKILL_TYPES = ['knowledge', 'technique']
 const METHODS = ['sympy', 'numeric', 'manual']

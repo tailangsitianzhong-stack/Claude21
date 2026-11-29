@@ -138,3 +138,15 @@ details .steps li { padding: 8px 0; border-top: 1px solid var(--line); }
 .pad-open { width: 100%; min-height: 48px; font: inherit; font-weight: 600; color: var(--accent); background: var(--card); border: 1.5px solid var(--accent); border-radius: 12px; }
 .exam-actions { display: flex; align-items: center; gap: 8px; }
 .exam-pad-btn { min-height: 44px; padding: 0 12px; font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--accent); background: var(--card); border: 1.5px solid var(--accent); border-radius: 10px; }
+/* 復習 */
+.review-count { color: var(--ng); font-weight: 700; }
+.review-summary { display: flex; justify-content: space-around; text-align: center; }
+.review-summary > div { display: flex; flex-direction: column; }
+.review-num { font-size: 2rem; font-weight: 700; line-height: 1.2; }
+.goal-stat { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: baseline; }
+.goal-stat .bar { grid-column: 1 / -1; }
+.review-item { flex-wrap: wrap; }
+.review-item .item-title { flex-basis: 100%; }
+.review-meta { flex-basis: 100%; }
+.done > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
+.done .list { margin-top: 6px; }

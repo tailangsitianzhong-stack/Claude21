@@ -12,6 +12,9 @@ export interface Nav {
   setId?: string
   screen?: 'run' | 'result'
   attemptId?: string
+  /** 復習モード。partKey は復習中の共テ演習の小問（`大問id:小問id`） */
+  review?: boolean
+  partKey?: string
 }
 
 /**

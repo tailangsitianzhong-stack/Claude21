@@ -1,12 +1,15 @@
 import { Crumbs } from './components/Crumbs'
 import { Practice } from './components/practice/Practice'
+import { ReviewCard } from './components/review/ReviewCard'
+import { ReviewScreen } from './components/review/ReviewScreen'
+import { PartPractice } from './components/review/PartPractice'
 import { ResumeBanner } from './components/practice/ResumeBanner'
 import { ProblemView } from './components/ProblemView'
 import { RichText } from './components/RichText'
 import {
   EXAM_CHOICES, EXAM_HAS_LEVEL, EXAM_LABEL, LEVEL_DESC, LEVEL_LABEL, LEVELS, SKILL_LABEL, SUBJECT_ICON, SUBJECT_LABEL,
 } from './lib/labels'
-import { PROBLEMS, UNIT_PROBLEMS } from './lib/problems'
+import { PROBLEMS } from './lib/problems'
 import { useNav, type Nav } from './lib/useNav'
 import type { ExamType, Level, Problem, Subject } from './types'
 
@@ -18,6 +21,7 @@ export default function App() {
   const open = PROBLEMS.find((p) => p.id === nav.problemId)
   if (open) return <ProblemView problem={open} onBack={() => history.back()} />
 
+  if (nav.review) return nav.partKey ? <PartPractice partKey={nav.partKey} /> : <ReviewScreen go={go} />
   if (nav.practice) return <Practice nav={nav} go={go} />
 
   const { subject, exam, level } = nav
@@ -25,7 +29,7 @@ export default function App() {
 
   // 絞り込みが済んだら問題一覧、途中なら次の選択画面
   if (subject && exam && (!needsLevel || level)) {
-    const list = UNIT_PROBLEMS.filter(
+    const list = PROBLEMS.filter(
       (p) => p.subject === subject && p.exam === exam && (!needsLevel || p.level === level),
     )
     return (
@@ -107,6 +111,7 @@ export default function App() {
           <span className="choice-desc">時間を計って大問を解く（時間切れで自動採点）</span>
         </span>
       </button>
+      <ReviewCard go={go} />
       <p className="lead">単元別に学ぶ　教科を選ぼう</p>
       <div className="choices">
         {SUBJECTS.map((s) => (
@@ -114,7 +119,7 @@ export default function App() {
             key={s}
             icon={SUBJECT_ICON[s]}
             title={SUBJECT_LABEL[s]}
-            count={UNIT_PROBLEMS.filter((p) => p.subject === s).length}
+            count={PROBLEMS.filter((p) => p.subject === s).length}
             onClick={() => go({ subject: s })}
           />
         ))}
@@ -137,7 +142,7 @@ function groupByGoal(list: Problem[]) {
 }
 
 function count(subject: Subject, exam: ExamType, level?: Level) {
-  return UNIT_PROBLEMS.filter((p) => p.subject === subject && p.exam === exam && (level === undefined || p.level === level)).length
+  return PROBLEMS.filter((p) => p.subject === subject && p.exam === exam && (level === undefined || p.level === level)).length
 }
 
 function Choice({ icon, title, desc, count, onClick }: {
@@ -154,7 +159,7 @@ function Choice({ icon, title, desc, count, onClick }: {
         <span className="choice-title">{title}</span>
         {desc && <span className="choice-desc">{desc}</span>}
       </span>
-      <span className="choice-count">{count}問</span>
+      <span className="choice-count">{count > 0 ? `${count}問` : '準備中'}</span>
     </button>
   )
 }

@@ -73,13 +73,14 @@ describe('addPoint', () => {
 
 describe('単元別に出す試験区分', () => {
   it('共通テストは単元別の選択肢に出さない（共通テスト演習に一本化）', () => {
-    expect(EXAM_CHOICES).not.toContain('kyotsu')
+    expect(EXAM_CHOICES).not.toContain('kyotsu' as never)
     expect(EXAM_CHOICES).toEqual(['national', 'private'])
   })
 
-  it('単元別に出る問題が各教科に残っている（国公立・私立の問題）', () => {
+  it('単元別の問題はすべて国公立・私立・大学別のいずれか（共テ形式の単元別問題は持たない）', () => {
     const dir = join(import.meta.dirname, '../data/problems')
     const all = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')) as { exam: string })
-    expect(all.filter((p) => EXAM_CHOICES.includes(p.exam as never)).length).toBeGreaterThan(0)
+    expect(all.length).toBeGreaterThan(0)
+    expect(all.every((p) => ['national', 'private', 'univ'].includes(p.exam))).toBe(true)
   })
 })
