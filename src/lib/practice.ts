@@ -1,4 +1,5 @@
 import type { ExamSet } from '../types.ts'
+import { clearPad, examPadKey } from './pad.ts'
 import { blankPoints } from './validate.ts'
 import { checkAnswer, type AnswerInput } from './check.ts'
 
@@ -111,6 +112,7 @@ export async function finishSession(set: ExamSet, s: Session, timedOut: boolean,
   }
   saveAttempt(attempt)
   clearSession()
+  clearPad(examPadKey(s.setId, s.startedAt)) // その回の計算用紙は、採点後は不要
   return attempt
 }
 

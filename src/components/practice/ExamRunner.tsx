@@ -4,6 +4,8 @@ import { finishSession, formatClock, loadSession, saveSession, type Session } fr
 import type { ExamSet } from '../../types'
 import type { Go } from '../Crumbs'
 import { AnswerInput } from '../AnswerInput'
+import { examPadKey } from '../../lib/pad'
+import { ScratchPad } from '../pad/ScratchPad'
 import { RichText } from '../RichText'
 
 const isAnswered = (v: Value | undefined) => (typeof v === 'string' ? v.trim() !== '' : !!v && Object.values(v).some((x) => x !== ''))
@@ -29,6 +31,7 @@ export function ExamRunner({ set, go }: { set: ExamSet; go: Go }) {
     return s && s.setId === set.id ? s : null
   })
   const [confirming, setConfirming] = useState(false)
+  const [padOpen, setPadOpen] = useState(false)
   const finishing = useRef(false)
   const remaining = useRemaining(session?.deadline)
 
@@ -75,7 +78,10 @@ export function ExamRunner({ set, go }: { set: ExamSet; go: Go }) {
     <main className="screen exam">
       <header className={`exam-bar ${tone}`}>
         <span className="exam-title">{set.title}</span>
-        <span className="exam-clock" role="timer" aria-label="残り時間">{formatClock(left)}</span>
+        <span className="exam-actions">
+          <button className="exam-pad-btn" onClick={() => setPadOpen(true)}>✏️ 計算用紙</button>
+          <span className="exam-clock" role="timer" aria-label="残り時間">{formatClock(left)}</span>
+        </span>
       </header>
 
       <section className="card statement"><RichText text={set.stem} /></section>
@@ -100,6 +106,21 @@ export function ExamRunner({ set, go }: { set: ExamSet; go: Go }) {
           <button className="primary" onClick={() => void finish(false)}>提出する</button>
           <button className="secondary" onClick={() => setConfirming(false)}>解答に戻る</button>
         </section>
+      )}
+      {padOpen && (
+        <ScratchPad
+          storageKey={examPadKey(set.id, session.startedAt)}
+          reference={
+            <>
+              <p><RichText text={set.stem} /></p>
+              {set.parts.map((p) => (
+                <p key={p.id}><strong>{p.label}</strong> <RichText text={p.statement} /></p>
+              ))}
+            </>
+          }
+          topRight={<span className="exam-clock" role="timer" aria-label="残り時間">{formatClock(left)}</span>}
+          onClose={() => setPadOpen(false)}
+        />
       )}
     </main>
   )

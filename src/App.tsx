@@ -6,7 +6,7 @@ import { RichText } from './components/RichText'
 import {
   EXAM_CHOICES, EXAM_HAS_LEVEL, EXAM_LABEL, LEVEL_DESC, LEVEL_LABEL, LEVELS, SKILL_LABEL, SUBJECT_ICON, SUBJECT_LABEL,
 } from './lib/labels'
-import { PROBLEMS } from './lib/problems'
+import { PROBLEMS, UNIT_PROBLEMS } from './lib/problems'
 import { useNav, type Nav } from './lib/useNav'
 import type { ExamType, Level, Problem, Subject } from './types'
 
@@ -25,7 +25,7 @@ export default function App() {
 
   // 絞り込みが済んだら問題一覧、途中なら次の選択画面
   if (subject && exam && (!needsLevel || level)) {
-    const list = PROBLEMS.filter(
+    const list = UNIT_PROBLEMS.filter(
       (p) => p.subject === subject && p.exam === exam && (!needsLevel || p.level === level),
     )
     return (
@@ -114,7 +114,7 @@ export default function App() {
             key={s}
             icon={SUBJECT_ICON[s]}
             title={SUBJECT_LABEL[s]}
-            count={PROBLEMS.filter((p) => p.subject === s).length}
+            count={UNIT_PROBLEMS.filter((p) => p.subject === s).length}
             onClick={() => go({ subject: s })}
           />
         ))}
@@ -137,7 +137,7 @@ function groupByGoal(list: Problem[]) {
 }
 
 function count(subject: Subject, exam: ExamType, level?: Level) {
-  return PROBLEMS.filter((p) => p.subject === subject && p.exam === exam && (level === undefined || p.level === level)).length
+  return UNIT_PROBLEMS.filter((p) => p.subject === subject && p.exam === exam && (level === undefined || p.level === level)).length
 }
 
 function Choice({ icon, title, desc, count, onClick }: {
