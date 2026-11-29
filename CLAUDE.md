@@ -6,7 +6,9 @@
 ## 技術構成
 - Vite + React + TypeScript、PWA（vite-plugin-pwa）、数式は KaTeX（mhchem で化学式）
 - バックエンドなし。進捗は将来 IndexedDB（端末内）に保存
-- デプロイは Cloudflare Pages（ビルド `npm run build`、出力 `dist`）。ブランチごとにプレビューURLが出る
+- デプロイは Cloudflare の Workers Builds（`wrangler.jsonc` で `dist/` を静的配信）。ビルドコマンド `npm run build`、デプロイコマンド `npx wrangler deploy`、変数 `NODE_VERSION=22`
+- **本番ブランチは `main`**。`main` への統合（PR）のたびに自動でビルド・公開される。公開URLは返信にだけ書く（リポジトリは公開設定のため `CLAUDE.md` には書かない）
+- 統合しても公開版が変わらない時は、Cloudflare の「設定 → ビルド」で Git 接続が切れていないか（「Git アカウントから切断されています」の表示）と、本番ブランチが `main` かを確認する。接続を直すと、次の `main` へのプッシュでビルドが始まる
 
 ## コマンド
 - `npm test` 問題データの形式チェックと判定ロジックのテスト
