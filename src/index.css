@@ -43,3 +43,14 @@ h3 { font-size: 1rem; margin: 0 0 4px; }
 .crumb.now { display: inline-flex; align-items: center; color: var(--text); font-weight: 700; }
 .sep { color: var(--sub); }
 .empty { color: var(--sub); text-align: center; padding: 24px 0; }
+.goal { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.goal-title { font-size: 1.05rem; margin: 0; padding-left: 10px; border-left: 4px solid var(--accent); line-height: 1.4; }
+.goal .meta { padding-left: 14px; }
+.goal .list { margin-top: 4px; }
+.item { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; }
+.item-title { flex: 1; font-weight: 600; }
+.badges { display: flex; gap: 6px; flex: none; }
+.badge { font-size: 0.72rem; padding: 2px 8px; border-radius: 10px; border: 1px solid var(--line); color: var(--sub); white-space: nowrap; }
+.badge.knowledge { border-color: #1c7ed6; color: #1c7ed6; }
+.badge.technique { border-color: #e8590c; color: #e8590c; }
+.problem-title { font-size: 1.15rem; margin: 0; }

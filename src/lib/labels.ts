@@ -47,3 +47,8 @@ export const LEVEL_DESC: Record<Level, string> = {
 }
 
 export const LEVELS: Level[] = [1, 2, 3, 4, 5]
+
+export const SKILL_LABEL = {
+  knowledge: '知識',
+  technique: '技術',
+} as const

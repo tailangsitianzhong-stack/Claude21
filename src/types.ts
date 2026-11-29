@@ -20,8 +20,16 @@ export interface Step {
   tex?: string
 }
 
+/** この問題で身につくもの。knowledge=知識・公式の理解、technique=解法・計算の技術 */
+export type SkillType = 'knowledge' | 'technique'
+
 export interface Problem {
   id: string
+  /** 一覧に出すミニタイトル（20字程度。$...$ で数式可） */
+  title: string
+  /** 得たい目標。同じ文言の問題が一覧で1グループにまとまる（例: 部分積分を使いこなせる） */
+  goal: string
+  skillType: SkillType
   subject: Subject
   unit: string
   exam: ExamType

@@ -3,6 +3,7 @@ import type { Problem } from '../types.ts'
 const SUBJECTS = ['math', 'physics', 'chemistry']
 const EXAMS = ['kyotsu', 'national', 'private', 'univ']
 const ANSWER_TYPES = ['number', 'expr', 'choice', 'mark']
+const SKILL_TYPES = ['knowledge', 'technique']
 const METHODS = ['sympy', 'numeric', 'manual']
 
 /** 問題データの形式チェック。エラー文字列の配列を返す（空なら OK） */
@@ -10,6 +11,10 @@ export function validateProblem(p: Partial<Problem>): string[] {
   const e: string[] = []
   if (!p.id || !/^[a-z0-9-]+$/.test(p.id)) e.push('id は英小文字・数字・ハイフンのみ')
   if (!SUBJECTS.includes(p.subject as string)) e.push('subject が不正')
+  if (!p.title) e.push('title（ミニタイトル）が空')
+  else if (p.title.length > 30) e.push('title は30字以内')
+  if (!p.goal) e.push('goal（得たい目標）が空')
+  if (!SKILL_TYPES.includes(p.skillType as string)) e.push('skillType は knowledge か technique')
   if (!p.unit) e.push('unit が空')
   if (!EXAMS.includes(p.exam as string)) e.push('exam が不正')
   if (![1, 2, 3, 4, 5].includes(p.level as number)) e.push('level は 1〜5')

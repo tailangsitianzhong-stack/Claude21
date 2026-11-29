@@ -1,11 +1,11 @@
 import { ProblemView } from './components/ProblemView'
 import { RichText } from './components/RichText'
 import {
-  EXAM_CHOICES, EXAM_HAS_LEVEL, EXAM_LABEL, LEVEL_DESC, LEVEL_LABEL, LEVELS, SUBJECT_ICON, SUBJECT_LABEL,
+  EXAM_CHOICES, EXAM_HAS_LEVEL, EXAM_LABEL, LEVEL_DESC, LEVEL_LABEL, LEVELS, SKILL_LABEL, SUBJECT_ICON, SUBJECT_LABEL,
 } from './lib/labels'
 import { PROBLEMS } from './lib/problems'
 import { useNav, type Nav } from './lib/useNav'
-import type { ExamType, Level, Subject } from './types'
+import type { ExamType, Level, Problem, Subject } from './types'
 
 const SUBJECTS: Subject[] = ['math', 'physics', 'chemistry']
 
@@ -26,18 +26,27 @@ export default function App() {
     return (
       <main className="screen">
         <Crumbs nav={nav} go={go} />
-        <h1>問題を選ぼう</h1>
-        <ul className="list">
-          {list.map((p) => (
-            <li key={p.id}>
-              <button className="card item" onClick={() => go({ ...nav, problemId: p.id })}>
-                <span className="meta">{p.unit}</span>
-                <RichText text={p.statement} />
-              </button>
-            </li>
-          ))}
-          {list.length === 0 && <li className="empty">この条件の問題はまだありません。準備中です。</li>}
-        </ul>
+        <h1>目標を選ぼう</h1>
+        {list.length === 0 && <p className="empty">この条件の問題はまだありません。準備中です。</p>}
+        {groupByGoal(list).map((g) => (
+          <section key={g.goal} className="goal">
+            <h2 className="goal-title">{g.goal}</h2>
+            <p className="meta">{g.unit}・{g.problems.length}問</p>
+            <ul className="list">
+              {g.problems.map((p) => (
+                <li key={p.id}>
+                  <button className="card item" onClick={() => go({ ...nav, problemId: p.id })}>
+                    <span className="item-title"><RichText text={p.title} /></span>
+                    <span className="badges">
+                      <span className={`badge ${p.skillType}`}>{SKILL_LABEL[p.skillType]}</span>
+                      {!needsLevel && <span className="badge">{LEVEL_LABEL[p.level]}</span>}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </main>
     )
   }
@@ -99,6 +108,19 @@ export default function App() {
       </div>
     </main>
   )
+}
+
+/** 目標（goal）ごとにまとめる。並びは単元 → 最初の問題ID順、グループ内はレベル順 */
+function groupByGoal(list: Problem[]) {
+  const map = new Map<string, { goal: string; unit: string; problems: Problem[] }>()
+  for (const p of list) {
+    const g = map.get(p.goal) ?? { goal: p.goal, unit: p.unit, problems: [] }
+    g.problems.push(p)
+    map.set(p.goal, g)
+  }
+  const groups = [...map.values()]
+  for (const g of groups) g.problems.sort((a, b) => a.level - b.level || a.id.localeCompare(b.id))
+  return groups.sort((a, b) => a.unit.localeCompare(b.unit, 'ja') || a.problems[0].id.localeCompare(b.problems[0].id))
 }
 
 function count(subject: Subject, exam: ExamType, level?: Level) {
