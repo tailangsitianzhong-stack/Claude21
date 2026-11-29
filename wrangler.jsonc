@@ -1,0 +1,6 @@
+{
+  // Cloudflare (Workers Builds) に dist/ を静的サイトとして配信させる設定
+  "name": "claude21",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./dist" }
+}
