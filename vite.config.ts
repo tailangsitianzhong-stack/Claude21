@@ -7,6 +7,8 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      // MathLive と式の判定は大きいので、オフラインでも使えるようキャッシュ上限を広げる
+      workbox: { maximumFileSizeToCacheInBytes: 6 * 1024 * 1024 },
       manifest: {
         name: '入試トレーニング',
         short_name: '入試',

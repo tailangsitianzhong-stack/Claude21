@@ -22,11 +22,21 @@ export function validateProblem(p: Partial<Problem>): string[] {
   if (!p.statement) e.push('statement が空')
   if (!p.answer || !ANSWER_TYPES.includes(p.answer.type)) e.push('answer.type が不正')
   if (p.answer?.type === 'number' && typeof p.answer.value !== 'number') e.push('number の value は数値')
+  if (p.answer?.type === 'mark') {
+    if (p.answer.blanks.length === 0) e.push('mark には blanks が必要')
+    p.answer.blanks.forEach((b) => {
+      if (!/^[0-9]+$/.test(b.value)) e.push(`blank ${b.label} の value は数字のみ`)
+      if (b.value.length !== b.label.length) e.push(`blank ${b.label} は字数(${b.label.length})と桁数が一致しない`)
+      if (!(p.statement ?? '').includes(`[[${b.label}]]`)) e.push(`statement に [[${b.label}]] がない`)
+    })
+  }
+  if (p.answer?.type === 'choice' && !p.answer.choices.includes(p.answer.value)) e.push('choice の value が choices にない')
   if (!p.steps || p.steps.length === 0) e.push('steps が空（途中式つき解説は必須）')
   p.steps?.forEach((s, i) => {
     if (!s.title || !s.text) e.push(`steps[${i}] に title と text が必要`)
   })
   if (p.source !== 'original') e.push('source は original のみ（実際の過去問は収録しない）')
   if (!p.verification || !METHODS.includes(p.verification.method)) e.push('verification.method が不正')
+  else if (p.verification.method !== 'manual' && !p.verification.code) e.push('sympy/numeric には verification.code が必要')
   return e
 }

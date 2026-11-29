@@ -1,0 +1,40 @@
+{
+  "id": "math-extremum-003",
+  "title": "極値の条件から f(x) を決める",
+  "goal": "極値の条件から係数を決められる",
+  "skillType": "technique",
+  "subject": "math",
+  "unit": "数学II 微分",
+  "exam": "national",
+  "level": 3,
+  "statement": "3次関数 $f(x) = x^3 + ax^2 + bx$ が $x = 1$ で極小値 $-2$ をとるとき、$f(x)$ を求めよ。",
+  "answer": {
+    "type": "expr",
+    "value": "x^3-3x"
+  },
+  "steps": [
+    {
+      "title": "必要条件を立てる",
+      "text": "$f'(x) = 3x^2 + 2ax + b$。$x=1$ で極小なので $f'(1) = 0$、また $f(1) = -2$。",
+      "tex": "3 + 2a + b = 0, \\qquad 1 + a + b = -2"
+    },
+    {
+      "title": "連立方程式を解く",
+      "text": "第1式 − 第2式 より $2 + a = 2$ なので $a = 0$。これを第2式に代入して $b = -3$。"
+    },
+    {
+      "title": "十分性を確かめる",
+      "text": "$f(x) = x^3 - 3x$ のとき $f'(x) = 3(x-1)(x+1)$。$x=1$ の前後で $f'$ は負から正に変わるので、確かに極小で、極小値は $f(1) = -2$。"
+    },
+    {
+      "title": "答え",
+      "text": "$f(x) = x^3 - 3x$。"
+    }
+  ],
+  "source": "original",
+  "verification": {
+    "method": "sympy",
+    "note": "係数を連立で解き、極小になることを f″ で確認",
+    "code": "a, b = symbols('a b')\nf = x**3 + a*x**2 + b*x\nsol = solve([diff(f, x).subs(x, 1), f.subs(x, 1) + 2], [a, b], dict=True)[0]\ng = f.subs(sol)\nassert diff(g, x, 2).subs(x, 1) > 0\nresult = g"
+  }
+}

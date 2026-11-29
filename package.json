@@ -9,10 +9,13 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "verify": "python3 scripts/verify.py"
   },
   "dependencies": {
+    "@cortex-js/compute-engine": "^0.173.0",
     "katex": "^0.19.1",
+    "mathlive": "^0.111.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "vite-plugin-pwa": "^2.0.0"

@@ -1,0 +1,37 @@
+{
+  "id": "math-tangent-003",
+  "title": "曲線外の点から引く接線",
+  "goal": "接線の方程式を求められる",
+  "skillType": "technique",
+  "subject": "math",
+  "unit": "数学II 微分",
+  "exam": "national",
+  "level": 3,
+  "statement": "曲線 $y = x^3$ の接線で、点 $(0, -2)$ を通るものがある。その接点の $x$ 座標を求めよ。",
+  "answer": {
+    "type": "number",
+    "value": 1
+  },
+  "steps": [
+    {
+      "title": "接点を文字でおく",
+      "text": "接点を $(t, t^3)$ とする。$y' = 3x^2$ より接線の傾きは $3t^2$。",
+      "tex": "y - t^3 = 3t^2 (x - t)"
+    },
+    {
+      "title": "点 (0, −2) を通る条件",
+      "text": "$x = 0,\\ y = -2$ を代入する。",
+      "tex": "-2 - t^3 = -3t^3 \\quad\\Rightarrow\\quad 2t^3 = 2 \\quad\\Rightarrow\\quad t^3 = 1"
+    },
+    {
+      "title": "答え",
+      "text": "$t$ は実数なので $t = 1$。接点の $x$ 座標は $1$。"
+    }
+  ],
+  "source": "original",
+  "verification": {
+    "method": "sympy",
+    "note": "接点 t の方程式を解く",
+    "code": "t = symbols('t')\nsol = solve(Eq(-2, 3*t**2*(0 - t) + t**3), t)\nresult = [s for s in sol if s.is_real][0]"
+  }
+}

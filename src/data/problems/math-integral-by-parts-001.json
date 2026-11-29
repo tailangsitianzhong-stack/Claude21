@@ -31,6 +31,7 @@
   "source": "original",
   "verification": {
     "method": "sympy",
-    "note": "integrate(x*exp(x),(x,0,1)) == 1"
+    "note": "integrate(x*exp(x),(x,0,1)) == 1",
+    "code": "result = integrate(x*exp(x), (x, 0, 1))"
   }
 }

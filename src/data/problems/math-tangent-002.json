@@ -1,0 +1,37 @@
+{
+  "id": "math-tangent-002",
+  "title": "接線の式（右辺）",
+  "goal": "接線の方程式を求められる",
+  "skillType": "technique",
+  "subject": "math",
+  "unit": "数学II 微分",
+  "exam": "national",
+  "level": 2,
+  "statement": "曲線 $y = x^2 - 3x + 4$ 上の点 $(1, 2)$ における接線の方程式を $y = \\cdots$ の形で表すとき、右辺の式を求めよ。",
+  "answer": {
+    "type": "expr",
+    "value": "-x+3"
+  },
+  "steps": [
+    {
+      "title": "傾きを求める",
+      "text": "$f(x) = x^2 - 3x + 4$ とおくと $f'(x) = 2x - 3$。",
+      "tex": "f'(1) = 2 - 3 = -1"
+    },
+    {
+      "title": "接線の式",
+      "text": "傾き $-1$ で点 $(1, 2)$ を通る。",
+      "tex": "y - 2 = -(x - 1) \\quad\\Rightarrow\\quad y = -x + 3"
+    },
+    {
+      "title": "答え",
+      "text": "右辺は $-x + 3$。"
+    }
+  ],
+  "source": "original",
+  "verification": {
+    "method": "sympy",
+    "note": "点傾斜形から計算",
+    "code": "f = x**2 - 3*x + 4\nassert f.subs(x, 1) == 2\nresult = diff(f, x).subs(x, 1)*(x - 1) + f.subs(x, 1)"
+  }
+}
